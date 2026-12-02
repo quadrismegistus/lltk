@@ -66,6 +66,19 @@ public = metadata,txt
 license_type = CC0
 lang = fr
 
+[BNC2014]
+id = bnc2014
+name = BNC2014
+desc = Spoken British National Corpus 2014: 1,251 transcribed everyday conversations, 2012-2016 (Lancaster/CUP XML release v1.1)
+link = http://corpora.lancs.ac.uk/bnc2014
+path_python = bnc2014/bnc2014.py
+class_name = BNC2014
+public =
+private = metadata,txt,freqs
+license_type = Academic
+genre = Spoken
+lang = en
+
 [Paige]
 id = paige
 name = Paige
