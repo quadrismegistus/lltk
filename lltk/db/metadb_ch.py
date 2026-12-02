@@ -725,6 +725,11 @@ class MetaDBCH:
     def detect_translations(self):
         from lltk.db.enrich import detect_translations_ch
         return detect_translations_ch(self.adapter)
+
+    def purge_excluded(self, corpora=None, dry_run=True):
+        """Delete rows of `web = false` corpora from every table (run on lltk.net after a migration)."""
+        from lltk.db.web_exclude import purge_excluded_corpora
+        return purge_excluded_corpora(self.adapter, corpora=corpora, dry_run=dry_run)
     def build_word_index_sql(self, vocab_size=50_000, min_count=1,
                              corpora=None,
                              # Legacy kwargs from the old DuckDB --sql path

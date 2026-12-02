@@ -78,6 +78,7 @@ private = metadata,txt,freqs
 license_type = Academic
 genre = Spoken
 lang = en
+web = false
 
 [Paige]
 id = paige

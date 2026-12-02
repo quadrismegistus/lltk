@@ -92,6 +92,11 @@ def main():
 	# db enrich-genres
 	p_db_enrich = subparsers.add_parser('db-enrich-genres', help='Propagate genre from bibliography corpora via match groups')
 
+	# db-purge-excluded
+	p_db_purge = subparsers.add_parser('db-purge-excluded', help="Delete rows of 'web = false' corpora from all tables (run on lltk.net after a data migration; NOT locally)")
+	p_db_purge.add_argument('corpora', nargs='*', help='Corpus IDs to purge (default: all with web = false in the manifest)')
+	p_db_purge.add_argument('--yes', action='store_true', help='Actually delete (default: dry run, counts only)')
+
 	# db-detect-translations
 	p_db_trans = subparsers.add_parser('db-detect-translations', help='Detect translations via cross-language match groups')
 
@@ -472,6 +477,12 @@ def main():
 		ch = get_adapter(resolve_ch_url())
 		build_genre_tags(ch, recognized_only=not args.no_recognition,
 		                 min_sources=args.min_sources)
+
+	elif args.cmd == 'db-purge-excluded':
+		df = lltk.db.purge_excluded(corpora=args.corpora or None, dry_run=not args.yes)
+		print(df[df.n_before > 0].to_string(index=False) if len(df) and df.n_before.sum() else 'No rows of excluded corpora found.')
+		if not args.yes and len(df) and df.n_before.sum():
+			print('\nDry run. Re-run with --yes to delete (on the lltk.net server only).')
 
 	elif args.cmd == 'db-enrich-genres':
 		stats = lltk.db.enrich_genres()
