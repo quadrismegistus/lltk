@@ -8,7 +8,7 @@ from lltk.imports import BaseCorpus, BaseText, log
 # Spoken BNC2014 (Love et al. 2017), XML release v1.1 from Lancaster/CUP.
 # Licensed, not redistributable: local copies only, no cloud storage, no
 # transfer to other people/institutions (see Spoken-BNC2014-Licence.pdf).
-DEFAULT_ZIP = '~/Dropbox/Prof/Data/bnc2014spoken-xml.zip'
+ZIP_NAME = 'bnc2014spoken-xml.zip'  # expected at {corpus path}/raw/
 
 TEXT_FIELDS = ['rec_length', 'rec_date', 'rec_year', 'rec_period', 'n_speakers', 'list_speakers',
                'rec_loc', 'relationships', 'topics', 'activity', 'conv_type', 'conventions',
@@ -89,7 +89,7 @@ class BNC2014(BaseCorpus):
     def speakers(self):
         return pd.read_csv(self.path_speakers, dtype=str).fillna('')
 
-    def compile(self, zip_path=DEFAULT_ZIP, force=False):
+    def compile(self, zip_path=None, force=False):
         """Build metadata.csv, speakers.csv, turns.parquet, txt/ and xml/ from the BNC2014 XML zip.
 
         One text = one recorded conversation (1,251). txt/{id}.txt has one utterance per line,
@@ -100,7 +100,7 @@ class BNC2014(BaseCorpus):
         if not force and os.path.exists(self.path_metadata) and os.path.exists(self.path_turns):
             log('Already compiled. Use force=True to recompile.')
             return
-        zip_path = os.path.expanduser(zip_path)
+        zip_path = os.path.expanduser(zip_path or os.path.join(self.path, 'raw', ZIP_NAME))
         os.makedirs(self.path, exist_ok=True)
         for sub in ('txt', 'xml', 'xml_tagged', 'docs'):
             os.makedirs(os.path.join(self.path, sub), exist_ok=True)
